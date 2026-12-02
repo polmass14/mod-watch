@@ -50,7 +50,8 @@ const IG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="
 const sup = (k, v) => (CONFIG.supplements[k] || {})[v] || 0;
 const priceOf = (modele, sel) => (CONFIG.prix[modele] || 0) + Object.entries(sel || {}).reduce((t, [k, v]) => t + sup(k, v), 0);
 const lab = (m, k, v) => { const o = (m.steps[k] || []).find(x => x[0] === v); return o ? o[1] : (XL[v] || v); };
-const STATIC = location.hostname.endsWith("github.io") || location.protocol === "file:" || new URLSearchParams(location.search).has("static");
+// version publiée sans serveur (GitHub Pages, Vercel…) : marquée par window.MW_STATIC dans index.html
+const STATIC = !!window.MW_STATIC || location.hostname.endsWith("github.io") || location.protocol === "file:" || new URLSearchParams(location.search).has("static");
 const newId = () => "MW-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(16).slice(2, 8).toUpperCase();
 
 // Photos (montres de l'atelier, hébergées sur le CDN Shopify)
