@@ -1,0 +1,32 @@
+{
+  "prix": {
+    "datejust": 180,
+    "gmt": 185,
+    "daytona": 190,
+    "submariner": 190,
+    "royaloak": 190,
+    "nautilus": 190,
+    "santos": 190
+  },
+  "supplements": {
+    "boitier": {
+      "or": 30,
+      "orrose": 30
+    },
+    "aiguilles": {
+      "or": 5,
+      "orrose": 5
+    },
+    "cadran": {
+      "carbone": 15
+    }
+  },
+  "codesPromo": {
+    "LANCEMENT20": {
+      "type": "euro",
+      "valeur": 20,
+      "actif": true,
+      "expire": ""
+    }
+  }
+}
