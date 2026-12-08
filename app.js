@@ -6,7 +6,7 @@ const MODELS = [
   { id:"datejust", nom:"Quantième", style:"Classique à date", acc:"L'élégance de tous les jours, du bureau au dîner.", mvt:"NH35", taille:"36 / 39 mm", n:"01", une:"datejust-mint-green",
     story:["Faite pour tous les jours.", "Une lunette cannelée qui accroche la lumière, un bracelet jubilé souple au poignet, la date sous sa loupe. La montre qui va avec tout, du costume au t-shirt."],
     // stock : boîtiers 017-021 (acier, or rose), cadrans 022-026, bracelets 20 mm 098-112
-    steps:{ cadran:[["bleu","Bleu"],["bleuclair","Bleu glacier"],["argent","Argent"],["noir","Noir"],["vert","Vert"],["gris","Gris"],["champagne","Champagne"],["bordeaux","Rouge"],["blanc","Blanc"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"],["noir","Noir"]], boitier:[["acier","Acier"],["orrose","Or rose"]], lunette:[["cannelee","Cannelée"],["lisse","Lisse"]], bracelet:[["jubile","Jubilé"],["oyster","Oyster"],["caoutchouc","Caoutchouc"],["cuirmarron","Cuir marron"],["cuirnoir","Cuir noir"]] } },
+    steps:{ cadran:[["bleu","Bleu"],["bleuclair","Bleu glacier"],["argent","Argent"],["noir","Noir"],["vert","Vert"],["gris","Gris"],["champagne","Champagne"],["bordeaux","Rouge"],["blanc","Blanc"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"],["noir","Noir"]], boitier:[["acier","Acier"],["orrose","Or rose"]], lunette:[["cannelee","Cannelée"],["lisse","Lisse"]], bracelet:[["jubile","Jubilé"],["oyster","Oyster"],["cuirmarron","Cuir marron"],["cuirnoir","Cuir noir"]] } },
   { id:"daytona", nom:"Allure", style:"Chronographe", acc:"L'esprit course, le chrono au poignet.", mvt:"VK63", taille:"39 mm", n:"02", une:"daytona-panda",
     story:["Née sur les circuits.", "Trois compteurs, une lunette tachymétrique, des poussoirs vissés. Un vrai chronographe qui se déclenche, pour ceux qui aiment que les choses bougent."],
     // stock : boîtiers 001-006 (acier, or, or rose, caoutchouc 006), cadrans 007-011, bracelets 20 mm
@@ -14,11 +14,11 @@ const MODELS = [
   { id:"submariner", nom:"Abysse", style:"Plongée", acc:"Née pour l'océan, taillée pour la ville.", mvt:"NH35", taille:"40 mm", n:"03", une:"submariner-hulk",
     story:["Taillée pour plonger.", "Lunette tournante graduée, index lumineux, boîtier massif. Elle a été pensée pour l'eau, elle se porte partout."],
     // stock : boîtiers 032-036 (acier), inserts céramique 035, cadrans 037-041, bracelets 20 mm
-    steps:{ cadran:[["noir","Noir"],["bleu","Bleu"],["vertdeg","Vert dégradé"],["carbone","Carbone"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"]], boitier:[["acier","Acier"]], lunette:[["vertnoir","Vert & noir"],["bleunoir","Bleu & noir"],["bleurouge","Bleu & rouge"],["rougenoir","Rouge & noir"],["grisnoir","Gris & noir"]], bracelet:[["oyster","Oyster"],["jubile","Jubilé"],["caoutchouc","Caoutchouc"],["cuirnoir","Cuir noir"]] } },
+    steps:{ cadran:[["noir","Noir"],["bleu","Bleu"],["vertdeg","Vert dégradé"],["carbone","Carbone"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"]], boitier:[["acier","Acier"]], lunette:[["vertnoir","Vert & noir"],["bleunoir","Bleu & noir"],["bleurouge","Bleu & rouge"],["rougenoir","Rouge & noir"],["grisnoir","Gris & noir"]], bracelet:[["oyster","Oyster"],["jubile","Jubilé"],["cuirnoir","Cuir noir"]] } },
   { id:"gmt", nom:"Méridien", style:"Voyage, deux fuseaux", acc:"Deux fuseaux horaires, zéro frontière.", mvt:"NH34", taille:"40 mm", n:"04", une:"gmt-master-ii-pepsi",
     story:["Pour ceux qui vivent sur deux fuseaux.", "Une quatrième aiguille fait le tour du cadran en 24 heures et suit l'heure de chez vous, pendant que la lunette bicolore distingue le jour de la nuit."],
     // stock : boîtiers 047-050 (acier, or rose, noir : réf. 049), cadrans 051-055, aiguilles GMT 056, bracelets 20 mm
-    steps:{ cadran:[["noir","Noir"],["blanc","Blanc"],["bleu","Bleu"],["vert","Vert"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"]], gmt:[["rouge","Rouge"],["vert","Verte"],["bleu","Bleue"],["or","Dorée"]], boitier:[["acier","Acier"],["orrose","Or rose"],["noir","PVD noir"]], lunette:[["bleurouge","Bleu & rouge"],["bleunoir","Bleu & noir"],["vertnoir","Vert & noir"],["rougenoir","Rouge & noir"],["grisnoir","Gris & noir"]], bracelet:[["jubile","Jubilé"],["oyster","Oyster"],["caoutchouc","Caoutchouc"],["cuirnoir","Cuir noir"]] } },
+    steps:{ cadran:[["noir","Noir"],["blanc","Blanc"],["bleu","Bleu"],["vert","Vert"]], aiguilles:[["acier","Acier poli"],["or","Or jaune"],["orrose","Or rose"]], gmt:[["rouge","Rouge"],["vert","Verte"],["bleu","Bleue"],["or","Dorée"]], boitier:[["acier","Acier"],["orrose","Or rose"],["noir","PVD noir"]], lunette:[["bleurouge","Bleu & rouge"],["bleunoir","Bleu & noir"],["vertnoir","Vert & noir"],["rougenoir","Rouge & noir"],["grisnoir","Gris & noir"]], bracelet:[["jubile","Jubilé"],["oyster","Oyster"],["cuirnoir","Cuir noir"]] } },
   { id:"royaloak", nom:"Octave", style:"Sport-chic octogonale", acc:"Huit vis, une présence qu'on remarque.", mvt:"NH35", taille:"41 mm", n:"05", une:"royal-oak-blue-dial",
     story:["Huit vis et un caractère.", "Une lunette octogonale vissée, un cadran tapisserie qui joue avec la lumière, un bracelet intégré qui file d'un seul trait. Elle se reconnaît de l'autre bout de la pièce."],
     // stock : boîtiers 073-077 (acier, or, or rose, PVD noir ; caoutchouc uniquement avec l'or rose 077), cadrans 078-082. Pas de cuir.
@@ -159,7 +159,7 @@ function chrome() {
   </footer>
   <div class="scrim" data-close-cart></div>
   <aside class="drawer" aria-label="Panier"><div class="dr-h"><span class="d3" style="font-size:28px">Votre panier</span><button class="cap" data-close-cart>Fermer</button></div><div class="dr-b" id="drB"></div><div class="dr-f" id="drF"></div></aside>
-  <div class="pzm" id="pzModal" hidden><div class="pzm-sheet" role="dialog" aria-modal="true"><button class="cap pzm-x" data-pz-close>Fermer</button><div class="pzm-img" id="pzmImg"></div><div class="pzm-info"><div class="kicker" id="pzmCat"></div><h2 class="d3" id="pzmName" style="margin:10px 0 8px"></h2><div class="pzm-price num" id="pzmPrice"></div><p class="pzm-desc" id="pzmDesc"></p><div class="pzm-compat"><span class="kicker">Compatibilité</span><span id="pzmCompat"></span></div><div class="pzm-buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><span class="num" id="pzmQty">1</span><button data-q="1" aria-label="Plus">+</button></div><button class="btn" id="pzmAdd">Ajouter au panier</button></div></div></div></div>
+  <div class="pzm" id="pzModal" hidden><div class="pzm-sheet" role="dialog" aria-modal="true"><button class="cap pzm-x" data-pz-close>Fermer</button><div class="pzm-img" id="pzmImg"></div><div class="pzm-info"><div class="kicker" id="pzmCat"></div><h2 class="d3" id="pzmName" style="margin:10px 0 8px"></h2><div class="pzm-price num" id="pzmPrice"></div><p class="pzm-desc" id="pzmDesc"></p><div class="pzm-var" id="pzmVar" hidden></div><div class="pzm-compat"><span class="kicker">Compatibilité</span><span id="pzmCompat"></span></div><div class="pzm-buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><span class="num" id="pzmQty">1</span><button data-q="1" aria-label="Plus">+</button></div><button class="btn" id="pzmAdd">Ajouter au panier</button></div></div></div></div>
   <div class="toast" id="toast"></div>`;
   $("#cartBtn").onclick = e => { e.preventDefault(); openCart(); };
   $("#burger").onclick = () => document.body.classList.toggle("menu-open");
@@ -175,7 +175,7 @@ const cartSet = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } cat
 let promo = null;
 function codeInfo(c) { let p = CONFIG.codesPromo[c]; if (typeof p === "number") p = { type: "euro", valeur: p, actif: true }; if (!p || p.actif === false) return null; if (p.expire && new Date(p.expire + "T23:59:59") < new Date()) return null; return p; }
 function totals() {
-  const c = cartGet(), W = c.filter(l => l.k === "m"), Pz = c.filter(l => l.k === "p").map(l => ({ ...l, p: P(l.id) })).filter(l => l.p);
+  const c = cartGet(), W = c.filter(l => l.k === "m"), Pz = c.filter(l => l.k === "p").map(l => ({ ...l, p: P(l.id), vi: pzV(P(l.id), l.v) })).filter(l => l.p && (!l.v || l.vi));
   const wst = W.reduce((t, l) => t + priceOf(l.modele, l.sel), 0), pst = Pz.reduce((t, l) => t + l.p.prix * l.qte, 0);
   const port = !Pz.length ? 0 : PZ.franco && pst >= PZ.franco ? 0 : PZ.port;
   // le code promo s'applique à la première montre (même règle que le serveur, commande par commande)
@@ -188,10 +188,10 @@ function toast(html) { const t = $("#toast"); t.innerHTML = html; t.classList.ad
 function addWatch(modele, sel, extra = {}) {
   const c = cartGet(); c.push({ k: "m", uid: Date.now().toString(36), modele, sel: { ...sel }, ...extra }); cartSet(c); openCart();
 }
-function addPiece(id, q) {
-  const c = cartGet(), l = c.find(x => x.k === "p" && x.id === id);
-  if (l) l.qte = Math.min(20, l.qte + q); else c.push({ k: "p", id, qte: q });
-  cartSet(c); const p = P(id); toast(`<span>${esc(p ? rn(p.nom) : "Pièce")} ajouté${q > 1 ? ` (×${q})` : ""}</span><button data-open-cart-t>Voir le panier</button>`);
+function addPiece(id, q, v = "") {
+  const c = cartGet(), l = c.find(x => x.k === "p" && x.id === id && (x.v || "") === v);
+  if (l) l.qte = Math.min(20, l.qte + q); else c.push(v ? { k: "p", id, qte: q, v } : { k: "p", id, qte: q });
+  cartSet(c); const p = P(id); toast(`<span>${esc(p ? rn(p.nom) : "Pièce")}${v ? ` (${esc(v)})` : ""} ajouté${q > 1 ? ` (×${q})` : ""}</span><button data-open-cart-t>Voir le panier</button>`);
   $("#toast [data-open-cart-t]").onclick = () => { $("#toast").classList.remove("on"); openCart(); };
 }
 function openCart() { renderCart(); document.body.classList.add("cart-open"); }
@@ -204,8 +204,8 @@ function renderCart() {
     t.W.map(l => { const m = M(l.modele); return `<div class="line-it" data-uid="${l.uid}">${thumbW(l)}
       <div><div style="font:400 20px/1.1 var(--serif)">${esc(m.nom)}</div><div class="mute" style="font-size:12.5px;margin-top:4px;line-height:1.45">${esc(l.ed || ORDER.filter(k => l.sel[k] && m.steps[k]).map(k => lab(m, k, l.sel[k])).join(" · "))}</div><button class="cap rm" data-rm style="margin-top:10px;color:var(--mute)">Retirer</button></div>
       <div class="num" style="font-size:14px">${eur(priceOf(l.modele, l.sel))}</div></div>`; }).join("") +
-    t.Pz.map(l => `<div class="line-it" data-pid="${esc(l.id)}"><div class="ph">${pzImg(l.p, 200)}</div>
-      <div><div style="font:400 18px/1.15 var(--serif)">${esc(rn(l.p.nom))}</div><div class="mute" style="font-size:12.5px;margin-top:4px">${eur2(l.p.prix)} l'unité</div><div class="qty"><button data-cq="-1" aria-label="Moins">−</button><span class="num">${l.qte}</span><button data-cq="1" aria-label="Plus">+</button></div></div>
+    t.Pz.map(l => `<div class="line-it" data-pid="${esc(l.id)}" data-v="${esc(l.v || "")}"><div class="ph">${pzImg(l.p, 200, l.vi)}</div>
+      <div><div style="font:400 18px/1.15 var(--serif)">${esc(rn(l.p.nom))}</div><div class="mute" style="font-size:12.5px;margin-top:4px">${l.v ? `Coloris : ${esc(l.v)} · ` : ""}${eur2(l.p.prix)} l'unité</div><div class="qty"><button data-cq="-1" aria-label="Moins">−</button><span class="num">${l.qte}</span><button data-cq="1" aria-label="Plus">+</button></div></div>
       <div class="num" style="font-size:14px">${eur2(l.p.prix * l.qte)}</div></div>`).join("");
   $("#drF").innerHTML = `
     <div class="tot"><span class="mute">Sous-total</span><span class="num">${eur(t.wst + t.pst)}</span></div>
@@ -219,7 +219,7 @@ document.addEventListener("click", e => {
   const dr = e.target.closest(".drawer"); if (!dr) return;
   const w = e.target.closest("[data-uid]"); if (w && e.target.closest("[data-rm]")) { cartSet(cartGet().filter(l => l.uid !== w.dataset.uid)); renderCart(); return; }
   const p = e.target.closest("[data-pid]"), q = e.target.closest("[data-cq]");
-  if (p && q) { const c = cartGet(), l = c.find(x => x.k === "p" && x.id === p.dataset.pid); l.qte += +q.dataset.cq; cartSet(l.qte < 1 ? c.filter(x => x !== l) : c); renderCart(); }
+  if (p && q) { const c = cartGet(), l = c.find(x => x.k === "p" && x.id === p.dataset.pid && (x.v || "") === (p.dataset.v || "")); l.qte += +q.dataset.cq; cartSet(l.qte < 1 ? c.filter(x => x !== l) : c); renderCart(); }
 });
 
 /* ================= PIÈCES DÉTACHÉES ================= */
@@ -230,7 +230,8 @@ const PZ_ORDER = ["mouvement", "boitier", "cadran", "aiguilles", "bracelet"];
 const BRACELET_20 = ["datejust", "submariner", "gmt", "daytona"];
 const P = id => PZ.pieces.find(p => p.id === id);
 let pzModel = "tout", pzCat = "tout";
-const pzImg = (p, w = 600) => p.cat === "mouvement" ? `<img class="snap" data-mvt="${esc(p.mvt)}" alt="${esc(rn(p.nom))}">` : `<img class="cut" src="${esc(p.img)}" alt="${esc(rn(p.nom))}" loading="lazy" decoding="async">`;
+const pzV = (p, v) => p && v ? (p.variantes || []).find(x => x.nom === v) || null : null;
+const pzImg = (p, w = 600, vi = null) => !p.img && p.cat === "mouvement" ? `<img class="snap" data-mvt="${esc(p.mvt)}" alt="${esc(rn(p.nom))}">` : `<img class="cut" src="${esc((vi && vi.img) || p.img)}" alt="${esc(rn(p.nom))}${vi ? " — " + esc(vi.nom) : ""}" loading="lazy" decoding="async">`;
 const pzForModel = id => PZ.pieces.filter(p => p.modele === id || (p.cat === "mouvement" && p.mvt === M(id).mvt) || (p.cat === "bracelet" && BRACELET_20.includes(id)));
 const piecesReady = (async () => { try { const r = await fetch(STATIC ? "catalogue.json" : "api/pieces", { cache: "no-store" }); if (r.ok) Object.assign(PZ, await r.json(), { ok: true }); } catch (_) {} updateCartBtn(); })();
 // rendu 3D des mouvements (les seules pièces sans photo) : moteur chargé à la demande
@@ -253,7 +254,7 @@ function renderPieces() {
       <div class="pz-bar"><div class="pz-f" id="pzModels"></div><div class="pz-f pz-cats" id="pzCats"></div></div><div class="pz-list" id="pzList"></div>`;
     $("#pzModels").onclick = e => { const b = e.target.closest("[data-pm]"); if (b) { pzModel = b.dataset.pm; renderPieces(); } };
     $("#pzCats").onclick = e => { const b = e.target.closest("[data-pc]"); if (b) { pzCat = b.dataset.pc; renderPieces(); } };
-    $("#pzList").onclick = e => { const a = e.target.closest("[data-add]"); if (a) { addPiece(a.dataset.add, 1); a.textContent = "Ajouté"; setTimeout(() => a.textContent = "Ajouter", 1400); return; } const c = e.target.closest(".pz-card"); if (c) openPiece(c.dataset.pid); };
+    $("#pzList").onclick = e => { const a = e.target.closest("[data-add]"); if (a && (P(a.dataset.add).variantes || []).length > 1) return openPiece(a.dataset.add); if (a) { addPiece(a.dataset.add, 1); a.textContent = "Ajouté"; setTimeout(() => a.textContent = "Ajouter", 1400); return; } const c = e.target.closest(".pz-card"); if (c) openPiece(c.dataset.pid); };
   }
   if (!PZ.ok) { $("#pzList").innerHTML = `<p class="mute" style="padding:60px var(--gut)">Chargement des pièces…</p>`; piecesReady.then(() => PZ.ok && renderPieces()); return; }
   $("#pzCount").textContent = PZ.pieces.length;
@@ -267,17 +268,24 @@ function renderPieces() {
     if (!list.length) return "";
     const m = id === "universel" ? null : M(id), ed = m && ED(m.une);
     const head = m ? `<div class="pz-gh"><div class="ph"><img class="cut" src="${ed ? src(ed.img, 300) : ""}" alt=""></div><div><div class="kicker">Pièces pour la</div><h2 class="d2" style="font-size:clamp(30px,3vw,44px);margin-top:10px">${m.nom}</h2><p class="mute" style="margin-top:8px;font-size:14px">Mouvement ${m.mvt} · ${list.length} pièce${list.length > 1 ? "s" : ""}</p></div><a class="link" href="#/montre/${SLUG(m.une)}">Voir la montre ${ARROW}</a></div>`
-      : `<div class="pz-gh"><div class="ph"><img class="snap" data-mvt="NH35" alt=""></div><div><div class="kicker">Pour toutes les montres</div><h2 class="d2" style="font-size:clamp(30px,3vw,44px);margin-top:10px">Bracelets et mouvements</h2><p class="mute" style="margin-top:8px;font-size:14px">Bracelets 20 mm et mouvements Seiko d'origine · ${list.length} pièce${list.length > 1 ? "s" : ""}</p></div></div>`;
+      : `<div class="pz-gh"><div class="ph"><img class="cut" src="pieces/studio/M35.webp" alt=""></div><div><div class="kicker">Pour toutes les montres</div><h2 class="d2" style="font-size:clamp(30px,3vw,44px);margin-top:10px">Bracelets et mouvements</h2><p class="mute" style="margin-top:8px;font-size:14px">Bracelets 20 mm et mouvements Seiko d'origine · ${list.length} pièce${list.length > 1 ? "s" : ""}</p></div></div>`;
     return `<section class="pz-group">${head}${PZ_ORDER.filter(c => list.some(p => p.cat === c)).map(c => `<div class="pz-ct">${PZ_CATS.find(x => x[0] === c)[1]}</div><div class="pz-grid">${list.filter(p => p.cat === c).map(p => `
-      <article class="pz-card" data-pid="${esc(p.id)}" tabindex="0"><div class="ph">${pzImg(p)}</div><div class="pz-cb"><h3>${esc(rn(p.nom))}</h3><p>${esc(rn(p.compat))}</p><div class="pz-cf"><span class="num">${eur2(p.prix)}</span><button class="cap" data-add="${esc(p.id)}">Ajouter</button></div></div></article>`).join("")}</div>`).join("")}</section>`;
+      <article class="pz-card" data-pid="${esc(p.id)}" tabindex="0"><div class="ph">${pzImg(p)}</div><div class="pz-cb"><h3>${esc(rn(p.nom))}</h3><p>${(p.variantes || []).length > 1 ? `<span class="pz-nv">${p.variantes.length} coloris</span> · ` : ""}${esc(rn(p.compat))}</p><div class="pz-cf"><span class="num">${eur2(p.prix)}</span><button class="cap" data-add="${esc(p.id)}">${(p.variantes || []).length > 1 ? "Choisir" : "Ajouter"}</button></div></div></article>`).join("")}</div>`).join("")}</section>`;
   }).join("");
   $("#pzList").innerHTML = blocks || `<p class="mute" style="padding:60px var(--gut)">Aucune pièce dans cette catégorie pour cette montre.</p>`;
   snaps();
 }
-let pzCur = null, pzQty = 1;
+let pzCur = null, pzQty = 1, pzVar = "";
+function pzSetVar(v) {
+  const p = pzCur, vi = pzV(p, v); pzVar = vi ? vi.nom : "";
+  $("#pzmImg").innerHTML = pzImg(p, 900, vi);
+  const box = $("#pzmVar"); if (!box) return;
+  const L = p.variantes || []; box.hidden = L.length < 2; if (L.length < 2) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="pzm-vh"><span class="kicker">Coloris</span><span id="pzmVn">${esc(pzVar)}</span></div><div class="pzm-sw">${L.map(x => `<button type="button" class="sw${x.nom === pzVar ? " on" : ""}" data-var="${esc(x.nom)}" title="${esc(x.nom)}" aria-label="${esc(x.nom)}" aria-pressed="${x.nom === pzVar}"><img src="${esc(x.img)}" alt="" loading="lazy"></button>`).join("")}</div>`;
+}
 function openPiece(id) {
   const p = P(id); if (!p) return; pzCur = p; pzQty = 1; const m = M(p.modele);
-  $("#pzmImg").innerHTML = pzImg(p, 900); $("#pzmCat").textContent = PZ_SING[p.cat] + (m ? " · " + m.nom : "");
+  pzSetVar(((p.variantes || [])[0] || {}).nom || ""); $("#pzmCat").textContent = PZ_SING[p.cat] + (m ? " · " + m.nom : "");
   $("#pzmName").textContent = rn(p.nom); $("#pzmPrice").textContent = eur2(p.prix); $("#pzmDesc").textContent = rn(p.desc); $("#pzmCompat").textContent = rn(p.compat); $("#pzmQty").textContent = 1;
   $("#pzModal").hidden = false; document.body.style.overflow = "hidden"; snaps();
 }
@@ -286,7 +294,8 @@ document.addEventListener("click", e => {
   const m = e.target.closest("#pzModal"); if (!m) return;
   if (e.target === m || e.target.closest("[data-pz-close]")) return closePiece();
   const q = e.target.closest("[data-q]"); if (q) { pzQty = Math.max(1, Math.min(20, pzQty + +q.dataset.q)); $("#pzmQty").textContent = pzQty; }
-  if (e.target.closest("#pzmAdd")) { addPiece(pzCur.id, pzQty); closePiece(); }
+  const sw = e.target.closest("[data-var]"); if (sw) { pzSetVar(sw.dataset.var); return; }
+  if (e.target.closest("#pzmAdd")) { addPiece(pzCur.id, pzQty, (pzCur.variantes || []).length > 1 ? pzVar : ""); closePiece(); }
 });
 
 /* ================= ACCUEIL ================= */
@@ -451,7 +460,7 @@ const GMTRGB = { rouge: [190, 32, 40], vert: [30, 130, 70], bleu: [36, 84, 190],
 const INSRGB = { vertnoir: [[18, 100, 58], [20, 20, 22]], bleunoir: [[24, 58, 140], [20, 20, 22]], bleurouge: [[24, 58, 140], [168, 32, 46]], rougenoir: [[168, 32, 46], [20, 20, 22]], grisnoir: [[118, 122, 128], [20, 20, 22]] };
 const SUBINS = { vertnoir: "g", bleunoir: "b", bleurouge: "2", rougenoir: "r", grisnoir: "k" }; // plongée : insert d'une seule couleur (sauf bleu & rouge)
 // pièce en stock qui correspond à chaque bracelet (photo montrée quand aucune photo de montre n'a ce bracelet)
-const BRACELET_PIECE = { oyster: "098", jubile: "105", caoutchouc: "108", cuirmarron: "110", cuirnoir: "112" };
+const BRACELET_PIECE = { oyster: "098", jubile: "105", cuirmarron: "110", cuirnoir: "110" };
 const RC = {};
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }
 function hsl2rgb(h, s, l) { h /= 360; if (!s) return [l * 255, l * 255, l * 255]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = t => { t = (t + 1) % 1; return 255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p); }; return [f(h + 1 / 3), f(h), f(h - 1 / 3)]; }
@@ -480,9 +489,22 @@ async function renderPlan(p, plan) {
     const T = plan.dial ? rgb2hsl(...DIALRGB[plan.dial]) : null, HM = plan.hands && HANDRGB[plan.hands], MT = plan.metal && METALRGB[plan.metal], GT = plan.gmt && GMTRGB[plan.gmt];
     // lunette lisse : profil moyen par rayon (efface les cannelures)
     let ring = null; if (plan.bezel === "lisse") { ring = new Map(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = Math.hypot(x - ccx, y - ccy); if (r < rd * 1.03 || r > rd * 1.27) continue; const i = (y * W + x) * 4; if (!zone(i)) continue; const k = Math.round(r); const a = ring.get(k) || [0, 0, 0, 0]; a[0] += d[i]; a[1] += d[i + 1]; a[2] += d[i + 2]; a[3]++; ring.set(k, a); } }
+    // compteurs dorés (Allure « noir & or », « bleu & or ») : trois compteurs à 3 h, 6 h et 9 h
+    const SUBS = plan.sub ? [[ccx - .56 * rd, ccy + .02 * rd], [ccx + .56 * rd, ccy + .02 * rd], [ccx, ccy + .55 * rd]].map(([sx, sy]) => {
+      const ls = []; for (let y = sy - .2 * rd; y < sy + .2 * rd; y += 2) for (let x = sx - .2 * rd; x < sx + .2 * rd; x += 2) { const i = (Math.round(y) * W + Math.round(x)) * 4; if (zone(i) === 2 && Math.hypot(x - sx, y - sy) < .2 * rd) ls.push(rgb2hsl(d[i], d[i + 1], d[i + 2])[2]); }
+      return { sx, sy, m: med(ls) }; }) : [];
+    const SR = .27 * rd;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4, z = zone(i); if (!z) continue;
       const r = d[i], g = d[i + 1], b = d[i + 2], [h, s, l] = rgb2hsl(r, g, b);
+      if (z === 2 && SUBS.length) {
+        const sb = SUBS.find(o => Math.hypot(x - o.sx, y - o.sy) < SR);
+        if (sb) {
+          const dl = l - sb.m, edge = clamp((SR - Math.hypot(x - sb.sx, y - sb.sy)) / (.05 * rd));
+          if (Math.abs(dl) < .22) { const c = hsl2rgb(43, .52, clamp(.56 + dl * .9)); d[i] = r + (c[0] - r) * edge; d[i + 1] = g + (c[1] - g) * edge; d[i + 2] = b + (c[2] - b) * edge; continue; }
+          continue; // inscriptions et aiguilles : conservées
+        }
+      }
       if (z === 2) {
         const w = T ? isBase(h, s, l) : 0;
         if (w > 0) { // fond du cadran : nouvelle teinte, relief et dégradé d'origine conservés
@@ -539,6 +561,7 @@ async function drawPhoto() {
   // ce qu'il faut repeindre sur cette photo pour obtenir exactement la sélection
   const plan = {}, chg = [];
   if (csel.cadran !== pick.c) { plan.dial = csel.cadran; if (csel.cadran === "carbone") plan.carbone = 1; chg.push(`cadran ${lab(CM, "cadran", csel.cadran).toLowerCase()}`); }
+  if (CM.id === "daytona" && /or$/.test(csel.cadran)) { plan.dial = csel.cadran; plan.sub = 1; if (!chg.length) chg.push(`cadran ${lab(CM, "cadran", csel.cadran).toLowerCase()}`); }
   if (csel.boitier !== pick.b && METALRGB[csel.boitier]) { plan.metal = csel.boitier; chg.push(`boîtier ${lab(CM, "boitier", csel.boitier).toLowerCase()}`); }
   const handDefault = CM.id === "santos" ? "bleu" : "acier";
   if (csel.aiguilles && csel.aiguilles !== handDefault) { plan.hands = csel.aiguilles; if (CM.id === "santos") plan.santos = 1; chg.push(`aiguilles ${lab(CM, "aiguilles", csel.aiguilles).toLowerCase()}`); }
@@ -548,10 +571,9 @@ async function drawPhoto() {
     else if (CM.id === "daytona") { if (csel.lunette === "acier") { plan.bezel = "acier"; chg.push("lunette acier gravé"); } }
     else if (INSRGB[csel.lunette]) { const v = INSRGB[csel.lunette], m = CM.id === "submariner" ? SUBINS[csel.lunette] : "2"; plan.bezel = m === "2" ? v : m === "k" ? [[20, 20, 22], [20, 20, 22]] : [v[0], v[0]]; chg.push(`lunette ${lab(CM, "lunette", csel.lunette).toLowerCase()}`); }
   }
-  // bracelet : jamais simulé — s'il n'existe sur aucune photo de ce modèle, on montre la vraie pièce en stock à côté
-  const brOk = pick.br === csel.bracelet, piece = !brOk && BRACELET_PIECE[csel.bracelet] && P(BRACELET_PIECE[csel.bracelet]);
-  const inset = piece ? `<img src="${esc(piece.img)}" alt=""><div><span class="lbl">Votre bracelet</span><b>${esc(lab(CM, "bracelet", csel.bracelet))}</b><small>Pièce en stock, réf. ${esc(piece.id)}</small></div>` : "";
-  const brTxt = !brOk ? ` Le bracelet de la photo diffère : le vôtre sera ${lab(CM, "bracelet", csel.bracelet).toLowerCase()}${piece ? " (photo de la pièce à côté)" : ""}.` : "";
+  // bracelet : jamais simulé sur la photo ; on l'indique simplement en texte
+  const brOk = pick.br === csel.bracelet, inset = "";
+  const brTxt = !brOk ? ` Le bracelet de la photo diffère : le vôtre sera ${lab(CM, "bracelet", csel.bracelet).toLowerCase()}.` : "";
   if (!Object.keys(plan).length || !MK[pick.img]) {
     showShot(src(pick.img, 1100), fullName(pick), brOk && !Object.keys(plan).length ? `<div class="ok">Correspond à votre sélection</div>` : `<div class="diff">Photo réelle de notre atelier.${brTxt}</div>`, inset); return;
   }
@@ -588,7 +610,7 @@ async function renderCommande() {
       <div id="coTot"></div><div class="ship" style="margin-top:18px"><span class="dot"></span><span>Livraison suivie ${livraison()}.</span></div></aside></section>`;
   const draw = () => { const t = totals();
     $("#coLines").innerHTML = t.W.map(l => { const m = M(l.modele); return `<div class="co-l"><div class="ph">${l.img ? `<img class="cut" src="${esc(l.img)}" alt="">` : ""}</div><div><b>${m.nom}</b><span>${esc(l.ed || ORDER.filter(k => l.sel[k] && m.steps[k]).map(k => lab(m, k, l.sel[k])).join(" · "))}</span></div><span class="num">${eur(priceOf(l.modele, l.sel))}</span></div>`; }).join("")
-      + t.Pz.map(l => `<div class="co-l"><div class="ph">${pzImg(l.p, 200)}</div><div><b>${esc(rn(l.p.nom))}</b><span>${l.qte} × ${eur2(l.p.prix)}</span></div><span class="num">${eur2(l.p.prix * l.qte)}</span></div>`).join("");
+      + t.Pz.map(l => `<div class="co-l"><div class="ph">${pzImg(l.p, 200, l.vi)}</div><div><b>${esc(rn(l.p.nom))}</b><span>${l.v ? `Coloris : ${esc(l.v)} · ` : ""}${l.qte} × ${eur2(l.p.prix)}</span></div><span class="num">${eur2(l.p.prix * l.qte)}</span></div>`).join("");
     $("#coTot").innerHTML = `<div class="tot"><span class="mute">Sous-total</span><span class="num">${eur(t.wst + t.pst)}</span></div>${t.rem ? `<div class="tot"><span class="mute">Code ${esc(promo)}</span><span class="num">−${eur(t.rem)}</span></div>` : ""}<div class="tot"><span class="mute">Livraison suivie</span><span>${t.port ? eur2(t.port) : "Offerte"}</span></div><div class="tot big"><span>Total</span><span class="num">${eur(t.tot)}</span></div>`;
     snaps(); };
   draw();
@@ -635,8 +657,8 @@ async function submitOrder(e) {
     }
     if (t.Pz.length) {
       let j;
-      if (STATIC) { const n = t.Pz.reduce((a, l) => a + l.qte, 0); const o = { id: newId(), statut: "a_payer", type: "pieces", nom_modele: `Pièces détachées (${n} article${n > 1 ? "s" : ""})`, details: [...t.Pz.map(l => `${l.qte} × ${rn(l.p.nom)} — ${eur2(l.p.prix)}`), t.port ? `Livraison — ${eur2(t.port)}` : "Livraison offerte"], sous_total: t.pst, port: t.port, remise: 0, montant: t.pst + t.port, promo: "", code_config: "", client }; j = { commande: o.id, montant: o.montant, public: o }; }
-      else { const r = await fetch("api/order/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "pieces", prestataire: provider, panier: t.Pz.map(l => ({ id: l.id, qte: l.qte })), client }) });
+      if (STATIC) { const n = t.Pz.reduce((a, l) => a + l.qte, 0); const o = { id: newId(), statut: "a_payer", type: "pieces", nom_modele: `Pièces détachées (${n} article${n > 1 ? "s" : ""})`, details: [...t.Pz.map(l => `${l.qte} × ${rn(l.p.nom)}${l.v ? ` (coloris ${l.v})` : ""} — ${eur2(l.p.prix)}`), t.port ? `Livraison — ${eur2(t.port)}` : "Livraison offerte"], sous_total: t.pst, port: t.port, remise: 0, montant: t.pst + t.port, promo: "", code_config: "", client }; j = { commande: o.id, montant: o.montant, public: o }; }
+      else { const r = await fetch("api/order/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "pieces", prestataire: provider, panier: t.Pz.map(l => l.v ? { id: l.id, qte: l.qte, v: l.v } : { id: l.id, qte: l.qte }), client }) });
         j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || "Erreur, réessayez dans un instant."); }
       if (provider === "stripe") { cartSet([]); location.href = j.url; return; }
       await notifyMail(j.public, "a_payer"); done.push(j);
