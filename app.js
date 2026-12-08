@@ -66,7 +66,7 @@ const MVT = { NH35: "Seiko NH35A, automatique · 24 rubis · 41 h de réserve", 
 const CONFIG = {
   instagram: "mod_watch24",
   commande: { cle: "e5c5443d-a19d-4b6a-af8a-9f19dd6a8da1" },          // clé Web3Forms : les commandes arrivent par e-mail
-  codesPromo: { LANCEMENT20: { type: "euro", valeur: 20, actif: true, expire: "" } },
+  codesPromo: { LANCEMENT20: { type: "euro", valeur: 20, actif: true, expire: "" }, NOEL26: { type: "euro", valeur: 20, actif: true, expire: "" } },
   prix: { datejust: 180, gmt: 185, daytona: 190, submariner: 190, royaloak: 190, nautilus: 190, santos: 190 },
   supplements: { boitier: { or: 30, orrose: 30 }, aiguilles: { or: 5, orrose: 5 }, cadran: { carbone: 15 } },
 };
@@ -173,15 +173,20 @@ const cartGet = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]
 const cartSet = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (_) {} updateCartBtn(); };
 (() => { try { const old = JSON.parse(localStorage.getItem("mw_cart") || "[]"); if (old.length && !localStorage.getItem(KEY)) { cartSet(old.map(l => ({ k: "p", id: l.id, qte: l.qte }))); } localStorage.removeItem("mw_cart"); } catch (_) {} })();
 let promo = null;
+// « Noël 26 », « noel26 » et « NOEL26 » désignent le même code
+const normCode = s => String(s || "").normalize("NFD").toUpperCase().replace(/[^A-Z0-9]/g, "");
 function codeInfo(c) { let p = CONFIG.codesPromo[c]; if (typeof p === "number") p = { type: "euro", valeur: p, actif: true }; if (!p || p.actif === false) return null; if (p.expire && new Date(p.expire + "T23:59:59") < new Date()) return null; return p; }
 function totals() {
   const c = cartGet(), W = c.filter(l => l.k === "m"), Pz = c.filter(l => l.k === "p").map(l => ({ ...l, p: P(l.id), vi: pzV(P(l.id), l.v) })).filter(l => l.p && (!l.v || l.vi));
   const wst = W.reduce((t, l) => t + priceOf(l.modele, l.sel), 0), pst = Pz.reduce((t, l) => t + l.p.prix * l.qte, 0);
   const port = !Pz.length ? 0 : PZ.franco && pst >= PZ.franco ? 0 : PZ.port;
-  // le code promo s'applique à la première montre (même règle que le serveur, commande par commande)
-  const pi = promo && codeInfo(promo), first = W[0] ? priceOf(W[0].modele, W[0].sel) : 0;
-  const rem = !pi || !W.length ? 0 : pi.type === "pct" ? Math.round(first * pi.valeur / 100) : Math.min(pi.valeur, first);
-  return { W, Pz, wst, pst, port, rem, tot: wst + pst + port - rem, n: W.length + Pz.reduce((t, l) => t + l.qte, 0) };
+  // le code promo porte sur tout le panier (même règle que le serveur) : une remise en euros est déduite une seule fois,
+  // sur la première commande (première montre, sinon les pièces) ; un pourcentage s'applique à chacune
+  const pi = promo && codeInfo(promo), bases = W.map(l => priceOf(l.modele, l.sel)).concat(Pz.length ? [pst] : []);
+  let rems = bases.map((b, i) => !pi ? 0 : pi.type === "pct" ? Math.round(b * pi.valeur / 100) : i ? 0 : Math.min(pi.valeur, b));
+  let rem = rems.reduce((a, b) => a + b, 0);
+  if (wst + pst + port - rem <= 0) { rems = bases.map(() => 0); rem = 0; } // jamais de commande à 0 €
+  return { W, Pz, wst, pst, port, rems, rem, tot: wst + pst + port - rem, n: W.length + Pz.reduce((t, l) => t + l.qte, 0) };
 }
 function updateCartBtn() { const t = totals(); $("#cartCount").textContent = `(${t.n})`; }
 function toast(html) { const t = $("#toast"); t.innerHTML = html; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 3200); }
@@ -614,9 +619,9 @@ async function renderCommande() {
     $("#coTot").innerHTML = `<div class="tot"><span class="mute">Sous-total</span><span class="num">${eur(t.wst + t.pst)}</span></div>${t.rem ? `<div class="tot"><span class="mute">Code ${esc(promo)}</span><span class="num">−${eur(t.rem)}</span></div>` : ""}<div class="tot"><span class="mute">Livraison suivie</span><span>${t.port ? eur2(t.port) : "Offerte"}</span></div><div class="tot big"><span>Total</span><span class="num">${eur(t.tot)}</span></div>`;
     snaps(); };
   draw();
-  const apply = () => { const c = ($("#promoIn").value || "").trim().toUpperCase(), msg = $("#promoMsg");
-    if (!c) { promo = null; msg.textContent = ""; } else if (!totals().W.length) { promo = null; msg.textContent = "Les codes promo s'appliquent aux montres."; }
-    else if (codeInfo(c)) { promo = c; msg.textContent = `Code ${c} appliqué.`; } else { promo = null; msg.textContent = "Ce code n'est pas valide."; }
+  const apply = () => { const c = normCode($("#promoIn").value), msg = $("#promoMsg");
+    if (!c) { promo = null; msg.textContent = ""; }
+    else if (codeInfo(c)) { promo = c; if (totals().rem) msg.textContent = `Code ${c} appliqué.`; else { promo = null; msg.textContent = "Le montant du panier est trop faible pour ce code."; } } else { promo = null; msg.textContent = "Ce code n'est pas valide."; }
     draw(); v.querySelectorAll("[data-pay]").forEach(b => b.textContent = b.textContent.replace(/— .*$/, `— ${eur2(totals().tot)}`)); };
   $("#promoBtn").onclick = apply; $("#promoIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); apply(); } };
   $("#bon").onsubmit = submitOrder;
@@ -647,9 +652,9 @@ async function submitOrder(e) {
   try {
     for (const [i, l] of t.W.entries()) {
       const m = M(l.modele), details = ORDER.filter(k => l.sel[k] && m.steps[k]).map(k => `${LBL[k]} : ${lab(m, k, l.sel[k])}`).concat(l.h ? [`Photo de référence : ${ED(l.h) ? fullName(ED(l.h)) + " (" + ED(l.h).t + ")" : l.h}`] : []);
-      const pr = i === 0 ? promo || "" : "", code_config = ccode(l.modele, l.sel);
+      const pr = t.rems[i] ? promo : "", code_config = ccode(l.modele, l.sel);
       let j;
-      if (STATIC) { const st = priceOf(l.modele, l.sel), rem = i === 0 ? t.rem : 0; const o = { id: newId(), statut: "a_payer", type: "montre", nom_modele: m.nom, details, sous_total: st, remise: rem, montant: st - rem, promo: rem ? pr : "", code_config, client }; j = { commande: o.id, montant: o.montant, public: o }; }
+      if (STATIC) { const st = priceOf(l.modele, l.sel), rem = t.rems[i]; const o = { id: newId(), statut: "a_payer", type: "montre", nom_modele: m.nom, details, sous_total: st, remise: rem, montant: st - rem, promo: rem ? pr : "", code_config, client }; j = { commande: o.id, montant: o.montant, public: o }; }
       else { const r = await fetch("api/order/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prestataire: provider, modele: l.modele, nom_modele: m.nom, sel: l.sel, promo: pr, code_config, details, client }) });
         j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || "Erreur, réessayez dans un instant."); }
       if (provider === "stripe") { cartSet([]); location.href = j.url; return; }
@@ -657,8 +662,9 @@ async function submitOrder(e) {
     }
     if (t.Pz.length) {
       let j;
-      if (STATIC) { const n = t.Pz.reduce((a, l) => a + l.qte, 0); const o = { id: newId(), statut: "a_payer", type: "pieces", nom_modele: `Pièces détachées (${n} article${n > 1 ? "s" : ""})`, details: [...t.Pz.map(l => `${l.qte} × ${rn(l.p.nom)}${l.v ? ` (coloris ${l.v})` : ""} — ${eur2(l.p.prix)}`), t.port ? `Livraison — ${eur2(t.port)}` : "Livraison offerte"], sous_total: t.pst, port: t.port, remise: 0, montant: t.pst + t.port, promo: "", code_config: "", client }; j = { commande: o.id, montant: o.montant, public: o }; }
-      else { const r = await fetch("api/order/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "pieces", prestataire: provider, panier: t.Pz.map(l => l.v ? { id: l.id, qte: l.qte, v: l.v } : { id: l.id, qte: l.qte }), client }) });
+      const rem = t.rems[t.W.length] || 0, pr = rem ? promo : "";
+      if (STATIC) { const n = t.Pz.reduce((a, l) => a + l.qte, 0); const o = { id: newId(), statut: "a_payer", type: "pieces", nom_modele: `Pièces détachées (${n} article${n > 1 ? "s" : ""})`, details: [...t.Pz.map(l => `${l.qte} × ${rn(l.p.nom)}${l.v ? ` (coloris ${l.v})` : ""} — ${eur2(l.p.prix)}`), t.port ? `Livraison — ${eur2(t.port)}` : "Livraison offerte"], sous_total: t.pst, port: t.port, remise: rem, montant: t.pst + t.port - rem, promo: pr, code_config: "", client }; j = { commande: o.id, montant: o.montant, public: o }; }
+      else { const r = await fetch("api/order/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "pieces", promo: pr, prestataire: provider, panier: t.Pz.map(l => l.v ? { id: l.id, qte: l.qte, v: l.v } : { id: l.id, qte: l.qte }), client }) });
         j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || "Erreur, réessayez dans un instant."); }
       if (provider === "stripe") { cartSet([]); location.href = j.url; return; }
       await notifyMail(j.public, "a_payer"); done.push(j);

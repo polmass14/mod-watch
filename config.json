@@ -22,6 +22,12 @@
     }
   },
   "codesPromo": {
+    "NOEL26": {
+      "type": "euro",
+      "valeur": 20,
+      "actif": true,
+      "expire": ""
+    },
     "LANCEMENT20": {
       "type": "euro",
       "valeur": 20,
